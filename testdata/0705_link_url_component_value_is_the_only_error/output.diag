@@ -1,0 +1,7 @@
+invalid-component-usage - 14:1-14:19 local:ARGS
+invalid-component-usage - 14:20-14:46 local:ARGS
+invalid-component-usage - 14:47-14:72 local:ARGS
+invalid-component-usage - 17:1-17:29 local:FIELD_ARGS
+unknown-parameter - 17:5-17:28 local:FIELD_ARGS
+invalid-component-usage - 20:1-20:12 local:EMPTY_TEXT
+invalid-component-usage - 23:1-23:22 local:TEXT_UNIT

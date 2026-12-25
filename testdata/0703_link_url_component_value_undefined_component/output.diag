@@ -1,0 +1,4 @@
+invalid-component-usage - 12:1-12:13 local:DEFAULT
+invalid-component-usage - 15:1-15:13 local:GIVEN
+invalid-component-usage - 18:1-18:16 local:REQUIRED
+invalid-component-usage - 21:1-21:15 local:FIELD

@@ -1,0 +1,24 @@
+{{ DEFAULT }}
+
+{{ GIVEN c = UNDEFINED }}
+
+{{ REQUIRED c = UNDEFINED }}
+
+{{ FIELD r = { c: UNDEFINED } }}
+
+End
+
+~ DEFAULT c = UNDEFINED
+[x]({{ c }})
+
+~ GIVEN c = DOCS
+[x]({{ c }})
+
+~ REQUIRED c! = DOCS
+[x](/a/{{ c }})
+
+~ FIELD r = {}
+[x]({{ r.c }})
+
+~ DOCS
+/docs

@@ -1,0 +1,7 @@
+{{ LIST items = [{ url: B }, { url: "/docs" }] item = ITEM }}
+
+~ ITEM item = {}
+[x]({{ item.url }})
+
+~ B
+{{ LINK text = "y" url = "/ autofocus onfocus=alert(1) x" }}

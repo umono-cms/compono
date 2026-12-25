@@ -1,0 +1,26 @@
+{{ ARGS }}
+
+{{ FIELD_ARGS r = { c: B } }}
+
+{{ FIELD_ARGS r = { c: "/docs" } }}
+
+{{ EMPTY_TEXT }}
+
+{{ TEXT_UNIT }}
+
+End
+
+~ ARGS c = B
+[x]({{ c n = 1 }}) [x]({{ c n = undefined }}) [x]({{ c n = B(m = 1) }})
+
+~ FIELD_ARGS r = {}
+[x]({{ r.c n = undefined }})
+
+~ EMPTY_TEXT c = B
+[]({{ c }})
+
+~ TEXT_UNIT c = B a = []
+[{{ a[0] }}]({{ c }})
+
+~ B
+{{ LINK text = "y" url = "/ autofocus onfocus=alert(1) x" }}
