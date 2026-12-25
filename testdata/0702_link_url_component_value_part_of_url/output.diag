@@ -1,0 +1,3 @@
+invalid-component-usage - 4:1-4:16 local:A
+invalid-component-usage - 4:17-4:31 local:A
+invalid-component-usage - 4:32-4:52 local:A

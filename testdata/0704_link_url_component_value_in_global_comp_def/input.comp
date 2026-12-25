@@ -1,0 +1,10 @@
+{{ DOC_LINK }}
+
+{{ DOC_LINK target = CARD }}
+
+{{ DOC_LINK target = UNDEFINED }}
+
+End
+
+~ CARD
+card

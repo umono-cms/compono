@@ -417,6 +417,32 @@ func TestConvertDiagnosticDropsLinkForURLUnit(t *testing.T) {
 	assert.Equal(t, want, diags)
 }
 
+func TestConvertDiagnosticDropsLinkForComponentValueInURL(t *testing.T) {
+	var buf bytes.Buffer
+	diags, err := New().Convert([]byte("{{ A }}\n\n~ A c = B\n[x]({{ c }})\n\n~ B\n{{ LINK text = \"y\" url = \"/ autofocus onfocus=alert(1) x\" }}"), &buf)
+	require.NoError(t, err)
+	assert.Equal(t, "", buf.String())
+	want := []Diagnostic{{
+		Code:    CodeInvalidComponentUsage,
+		Message: "The component **B** cannot be used inside a link.",
+		Source:  nil,
+		Range: Range{
+			Start: Position{Offset: 19, Line: 4, Column: 1},
+			End:   Position{Offset: 31, Line: 4, Column: 13},
+		},
+		Calls: []Call{{
+			Name:   "A",
+			Kind:   FrameLocal,
+			Source: nil,
+			Range: Range{
+				Start: Position{Offset: 0, Line: 1, Column: 1},
+				End:   Position{Offset: 7, Line: 1, Column: 8},
+			},
+		}},
+	}}
+	assert.Equal(t, want, diags)
+}
+
 func TestConvertDiagnosticForwardedArgTypeDropsPerRender(t *testing.T) {
 	var buf bytes.Buffer
 	diags, err := New().Convert([]byte("{{ W a = [1] }}\n\n{{ W a = [\"x\"] }}\n\n~ W a = []\n{{ C n = a[0] }}\n\n~ C n = 0\nN {{ n }}"), &buf)

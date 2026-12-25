@@ -1,0 +1,7 @@
+{{ A }}
+
+~ A c = NAME
+[{{ c }}](/docs)
+
+~ NAME
+name

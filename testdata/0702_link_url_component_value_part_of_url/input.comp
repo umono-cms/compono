@@ -1,0 +1,7 @@
+{{ A }}
+
+~ A c = B s = "/s"
+[x](/a/{{ c }}) [x]({{ c }}/a) [x]({{ s }}/{{ c }}) [x]({{ s }}/a)
+
+~ B
+{{ LINK text = "y" url = "/ autofocus onfocus=alert(1) x" }}
