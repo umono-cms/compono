@@ -237,7 +237,7 @@ func getUnknownResolvedCompArgs(ctx *wrapContext, compCall ast.Node, compDef ast
 
 	usedCompParamNames := map[string]struct{}{}
 	for _, paramCompCall := range ast.FilterNodesInDefContent(compDefContent, func(node ast.Node) bool {
-		return isCompParamRefInCompDef(compDef, node)
+		return isCompParamRefInCompDef(compDef, node) && !isInsideLinkURL(node)
 	}) {
 		name := getParamCompCallNameStr(paramCompCall)
 		if name == "" {

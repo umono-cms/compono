@@ -1,0 +1,34 @@
+{{ DEFAULT }}
+
+{{ GIVEN c = B }}
+
+{{ REQUIRED c = B }}
+
+{{ OUTER }}
+
+{{ PLAIN }}
+
+{{ GIVEN c = LINK(text = "t" url = "/") }}
+
+End
+
+~ DEFAULT c = B
+[x]({{ c }})
+
+~ GIVEN c = PLAIN_TEXT
+[x]({{ c }})
+
+~ REQUIRED c! = B
+Before [x]({{ c }}) after
+
+~ OUTER c = B
+{{ GIVEN c = c }}
+
+~ PLAIN c = PLAIN_TEXT
+# Title [x]({{ c }})
+
+~ PLAIN_TEXT
+/docs
+
+~ B
+{{ LINK text = "y" url = "/ autofocus onfocus=alert(1) x" }}

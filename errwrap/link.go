@@ -83,3 +83,11 @@ func isCompCallInsideLink(node ast.Node) bool {
 
 	return false
 }
+
+// isInsideLinkURL reports whether node is in the URL of a markdown link. The
+// link renderer reports a parameter reference there whose value is a component
+// as invalid-component-usage and drops the link, whether or not the component
+// is defined.
+func isInsideLinkURL(node ast.Node) bool {
+	return ast.FindNodeByRuleName(ast.GetAncestors(node), "link-url") != nil
+}

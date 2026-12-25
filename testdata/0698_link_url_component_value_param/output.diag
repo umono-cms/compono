@@ -1,0 +1,6 @@
+invalid-component-usage - 16:1-16:13 local:DEFAULT
+invalid-component-usage - 19:1-19:13 local:GIVEN
+invalid-component-usage - 22:8-22:20 local:REQUIRED
+invalid-component-usage - 19:1-19:13 local:OUTER>local:GIVEN
+invalid-component-usage - 28:9-28:21 local:PLAIN
+invalid-component-usage - 19:1-19:13 local:GIVEN

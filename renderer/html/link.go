@@ -38,6 +38,10 @@ func (l *linkElement) Render() string {
 		return l.renderer.recordDiagnostic(l.Node(), "Invalid component usage", "The component **"+name+"** cannot be used inside a link.", false)
 	}
 
+	if name, ok := l.findCompValueInURL(linkURL); ok {
+		return l.renderer.recordDiagnostic(l.Node(), "Invalid component usage", "The component **"+name+"** cannot be used inside a link.", false)
+	}
+
 	text := ""
 	if linkText != nil {
 		text = util.TrimWhitespace(l.renderer.renderChildren(l, linkText.Children()))
@@ -73,6 +77,27 @@ func (l *linkElement) renderURL(linkURL ast.Node) string {
 	}
 
 	return strings.TrimSpace(l.renderer.renderChildren(l, linkURL.Children()))
+}
+
+// findCompValueInURL returns the name of the first component that a parameter
+// reference in the URL has as its value. The URL is text, so the HTML a
+// component renders must not reach the href. A reference replaced by an error
+// of its arguments is found by its name too.
+func (l *linkElement) findCompValueInURL(linkURL ast.Node) (string, bool) {
+	if linkURL == nil {
+		return "", false
+	}
+
+	paramRefs := ast.FilterNodesInTree(linkURL, func(node ast.Node) bool {
+		return ast.FindNodeByRuleName(node.Children(), "param-ref-name") != nil
+	})
+	for _, paramRef := range paramRefs {
+		value := ast.ResolveParamFromAncestors(l.renderer.root, ast.GetParamRefName(paramRef), ast.GetParamRefAccessors(paramRef), invokerChain(l))
+		if value.Type == "comp" {
+			return value.Raw, true
+		}
+	}
+	return "", false
 }
 
 func findFirstInlineCompCall(linkText, linkURL ast.Node) ast.Node {

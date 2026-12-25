@@ -1,0 +1,14 @@
+{{ KNOWN }}
+
+{{ UNKNOWN a = [B] }}
+
+{{ UNKNOWN a = ["/docs"] }}
+
+~ KNOWN a = [B]
+[x]({{ a[0] }})
+
+~ UNKNOWN a = []
+[x]({{ a[0] }})
+
+~ B
+{{ LINK text = "y" url = "/ autofocus onfocus=alert(1) x" }}

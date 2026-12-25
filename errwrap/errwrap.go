@@ -97,6 +97,7 @@ func (ew *errorWrapper) createError(errRuleName string, node ast.Node, title, ms
 	selfNode := ast.DefaultEmptyNode()
 	selfNode.SetRule(self)
 	selfNode.SetParent(errNode)
+	selfNode.SetRaw(node.Raw())
 	selfNode.SetChildren(node.Children())
 
 	errNode.SetChildren([]ast.Node{
